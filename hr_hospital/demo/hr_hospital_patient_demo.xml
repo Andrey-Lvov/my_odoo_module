@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="patient_kuhar" model="hr.hospital.patient">
+        <field name="name">Кухар Олена</field>
+    </record>
+    <record id="patient_sivash" model="hr.hospital.patient">
+        <field name="name">Сиваш Дмитро</field>
+    </record>
+    <record id="patient_lush" model="hr.hospital.patient">
+        <field name="name">Люш Ігор</field>
+    </record>
+</odoo>

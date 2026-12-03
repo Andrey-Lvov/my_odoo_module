@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="disease_flu" model="hr.hospital.disease">
+        <field name="name">Грип</field>
+    </record>
+    <record id="disease_angina" model="hr.hospital.disease">
+        <field name="name">Ангіна</field>
+    </record>
+    <record id="disease_bronchitis" model="hr.hospital.disease">
+        <field name="name">Бронхіт</field>
+    </record>
+</odoo>
