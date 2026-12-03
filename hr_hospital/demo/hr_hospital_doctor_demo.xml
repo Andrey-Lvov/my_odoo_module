@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="doctor_petriv" model="hr.hospital.doctor">
+        <field name="name">Петрів Іван</field>
+    </record>
+    <record id="doctor_Stashko" model="hr.hospital.doctor">
+        <field name="name">Сташко Ганна</field>
+        <field name="mentor_id" ref="doctor_petriv"/>
+    </record>
+    <record id="doctor_bodnar" model="hr.hospital.doctor">
+        <field name="name">Боднар Іванна</field>
+        <field name="mentor_id" ref="doctor_petriv"/>
+    </record>
+</odoo>
