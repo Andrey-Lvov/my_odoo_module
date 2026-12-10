@@ -1,9 +1,53 @@
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class HrHospitalDoctor(models.Model):
     _name = 'hr.hospital.doctor'
     _description = 'Doctor'
+    _inherit = ['hospital.medic.info']
 
     name = fields.Char(required=True)
-    mentor_id = fields.Many2one('hr.hospital.doctor', string='Лікар, що спостерігає')
+    mentor_id = fields.Many2one('hr.hospital.doctor', string='Ментор')
+    category_id = fields.Many2one(comodel_name='hospital.doctor.category', string='Категорія',)
+    user_id = fields.Many2one(
+        comodel_name='res.users',
+        string='Користувач системи',
+    )
+    is_intern = fields.Boolean(
+        string='Лікар є інтерном',
+        compute='_compute_is_intern',
+        store=True,
+    )
+
+    @api.depends('category_id')
+    def _compute_is_intern(self):
+        intern = self.env.ref(
+            'hr_hospital.doctor_category_intern',
+            raise_if_not_found=False,
+        )
+        for rec in self:
+            rec.is_intern = bool(intern) and rec.category_id == intern
+
+    @api.constrains('mentor_id')
+    def _check_mentor(self):
+        for rec in self:
+            if rec.mentor_id.is_intern:
+                raise ValidationError(
+                    'Інтерн не може бути ментором!')
+            if rec.mentor_id == rec:
+                raise ValidationError(
+                    'Лікар не може бути ментором сам собі!')
+
+
+    @api.depends('mentor_id')
+    def _compute_is_intern(self):
+        """Ознаку «інтерн» обчислюємо за наявністю лікаря-ментора:
+        лікар, у якого є ментор, вважається інтерном. Як альтернатива
+        розглядалася ознака з категорії лікаря (hospital.doctor.category),
+        але від цього варіанта відмовився, бо категорія описує спеціалізацію, а не статус
+        навчання, і її легко забути змінити. Ментор же для інтерна
+        обов'язковий за змістом, тож ознака завжди відповідає даним.
+        """
+        for rec in self:
+            rec.is_intern = bool(rec.mentor_id)
