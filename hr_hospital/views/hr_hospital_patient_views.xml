@@ -18,7 +18,23 @@
                 <sheet>
                     <group>
                         <field name="name"/>
+                        <field name="blood_group"/>
+                        <field name="gender"/>
+                        <field name="birth_date"/>
+                        <field name="age"/>
                     </group>
+                    <group>
+                        <field name="personal_doctor_id"/>
+                        <field name="insurance_number"/>
+                    </group>
+                    <field name="doctor_history_ids">
+                        <list>
+                            <field name="doctor_id"/>
+                            <field name="appointment_date"/>
+                            <field name="change_date"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
                 </sheet>
             </form>
         </field>

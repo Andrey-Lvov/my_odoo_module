@@ -16,4 +16,30 @@
               parent="menu_hr_hospital_root"
               action="action_hr_hospital_doctor"
               sequence="20"/>
+
+    <menuitem id="menu_hospital_doctor_category"
+              name="Кваліфікації лікарів"
+              parent="menu_hr_hospital_root"
+              action="hospital_doctor_category_action"
+              sequence="30"/>
+
+    <menuitem id="menu_hospital_doctor_history"
+              name="Історія лікарів"
+              parent="menu_hr_hospital_root"
+              action="hospital_doctor_history_action"
+              sequence="40"/>
+
+    <menuitem id="menu_hr_hospital_visit"
+              name="Візити"
+              parent="menu_hr_hospital_root"
+              action="action_hr_hospital_visit"
+              sequence="50"/>
+    <menuitem id="menu_hr_hospital_disease"
+              name="Хвороби"
+              parent="menu_hr_hospital_root"
+              action="action_hr_hospital_disease"
+              sequence="60"/>
+    <menuitem id="menu_visit_report_wizard" name="Звіт по візитах"
+          parent="menu_hr_hospital_root"
+          action="action_visit_report_wizard" sequence="70"/>
 </odoo>

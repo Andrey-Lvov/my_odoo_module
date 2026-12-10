@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="doctor_history_1" model="hospital.doctor.history">
+        <field name="patient_id" ref="patient_kuhar"/>
+        <field name="doctor_id" ref="doctor_petriv"/>
+        <field name="appointment_date">2026-02-01</field>
+        <field name="change_date">2026-05-15</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="doctor_history_2" model="hospital.doctor.history">
+        <field name="patient_id" ref="patient_kuhar"/>
+        <field name="doctor_id" ref="doctor_bodnar"/>
+        <field name="appointment_date">2026-05-15</field>
+    </record>
+    <record id="doctor_history_3" model="hospital.doctor.history">
+        <field name="patient_id" ref="patient_lush"/>
+        <field name="doctor_id" ref="doctor_bodnar"/>
+        <field name="appointment_date">2026-03-01</field>
+        <field name="change_date">2026-09-10</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="doctor_history_4" model="hospital.doctor.history">
+        <field name="patient_id" ref="patient_lush"/>
+        <field name="doctor_id" ref="doctor_petriv"/>
+        <field name="appointment_date">2026-09-10</field>
+    </record>
+</odoo>

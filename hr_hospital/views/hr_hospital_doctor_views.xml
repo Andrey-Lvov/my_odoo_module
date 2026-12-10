@@ -19,7 +19,16 @@
                 <sheet>
                     <group>
                         <field name="name"/>
-                        <field name="mentor_id"/>
+                        <field name="blood_group"/>
+                        <field name="gender"/>
+                        <field name="birth_date"/>
+                        <field name="age"/>
+                        <field name="category_id"/>
+                        <field name="user_id"/>
+                        <field name="is_intern"/>
+                        <field name="mentor_id"
+                             invisible="not is_intern"
+                             domain="[('is_intern', '=', False), ('id', '!=', id)]"/>
                     </group>
                 </sheet>
             </form>

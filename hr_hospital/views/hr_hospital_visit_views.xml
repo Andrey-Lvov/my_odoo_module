@@ -18,15 +18,27 @@
         <field name="model">hr.hospital.visit</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="name"/>
-                        <field name="doctor_id"/>
+                        <field name="doctor_id"  readonly="state == 'done'"/>
                         <field name="patient_id"/>
                         <field name="disease_id"/>
+                        <field name="planned_datetime"/>
+                        <field name="visit_datetime"/>
                     </group>
                 </sheet>
             </form>
         </field>
     </record>
+
+    <record id="action_hr_hospital_visit" model="ir.actions.act_window">
+        <field name="name">Візити</field>
+        <field name="res_model">hr.hospital.visit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
 </odoo>
