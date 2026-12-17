@@ -1,6 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+
 class HrHospitalDisease(models.Model):
     _name = 'hr.hospital.disease'
     _description = 'Хвороба'
@@ -28,6 +29,7 @@ class HrHospitalDisease(models.Model):
         store=True,
         recursive=True,
     )
+
     @api.depends('complete_name')
     def _compute_display_name(self):
         for rec in self:
@@ -40,8 +42,16 @@ class HrHospitalDisease(models.Model):
                 f'{rec.parent_id.complete_name} / {rec.name}'
                 if rec.parent_id else rec.name
             )
+
     @api.constrains('parent_id')
     def _check_parent_recursion(self):
         if self._has_cycle():
             raise ValidationError(
                 'Хвороба не може бути батьківською сама для себе!')
+
+    @api.model
+    def default_get(self, fields_list):
+        res = super().default_get(fields_list)
+        if self.env.context.get('active_model') == 'hr.hospital.doctor':
+           res['doctor_ids'] = [(6, 0, self.env.context.get('active_ids', []))]
+        return res

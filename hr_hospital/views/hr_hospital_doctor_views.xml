@@ -17,21 +17,106 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="ПІБ лікаря"/>
+                        </h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="blood_group"/>
-                        <field name="gender"/>
-                        <field name="birth_date"/>
-                        <field name="age"/>
-                        <field name="category_id"/>
-                        <field name="user_id"/>
-                        <field name="is_intern"/>
-                        <field name="mentor_id"
-                             invisible="not is_intern"
-                             domain="[('is_intern', '=', False), ('id', '!=', id)]"/>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="mentor_id"/>
+                            <field name="is_intern"/>
+                            <!-- сюди поля з hospital.medic.info -->
+                        </group>
                     </group>
+                    <notebook>
+                        <page string="Інтерни" invisible="not intern_ids">
+                            <field name="intern_ids" mode="kanban">
+                                <kanban>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <templates>
+                                        <t t-name="card">
+                                            <field name="name" class="fw-bold"/>
+                                            <field name="category_id"/>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                        <page string="Ментор" invisible="not mentor_id">
+                            <group>
+                                <field name="mentor_id" readonly="1"/>
+                                <field name="mentor_category_id"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
+
+    <record id="hr_hospital_doctor_view_search" model="ir.ui.view">
+        <field name="name">hr.hospital.doctor.search</field>
+        <field name="model">hr.hospital.doctor</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="mentor_id"/>
+                <separator/>
+                <filter name="filter_mentors" string="Ментори"
+                        domain="[('intern_ids', '!=', False)]"/>
+                <filter name="filter_interns" string="Інтерни"
+                        domain="[('is_intern', '=', True)]"/>
+                <group>
+                    <filter name="group_mentor" string="Ментор"
+                            context="{'group_by': 'mentor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_hospital_doctor_view_kanban" model="ir.ui.view">
+        <field name="name">hr.hospital.doctor.kanban</field>
+        <field name="model">hr.hospital.doctor</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="category_id">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="mentor_id"/>
+                <field name="is_intern"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="category_id"/>
+                        <div t-if="record.is_intern.raw_value" class="text-muted">
+                            Ментор:
+                            <field name="mentor_id"/>
+                        </div>
+                        <footer>
+                            <button name="action_quick_visit" type="object"
+                                    string="Записати на візит"
+                                    class="btn btn-primary btn-sm"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+<!-- Quick visit creation: a button with type="object" invokes the `action_quick_visit` method,
+     which returns an `ir.actions.act_window` with `target='new'` and a context containing
+     `{'default_doctor_id': self.id}`. The doctor field in the new form is populated precisely
+     due to this `default_*` entry in the context: Odoo injects it via `default_get` when the
+     form opens. As an alternative, we considered using `quick_create` in the Kanban view;
+     however, that creates a record for the Kanban model itself (the doctor) rather than a visit,
+     and it only displays one or two fields. A separate XML action with a context is also
+     an option, but in that case, the current record's ID would need to be retrieved via
+     `active_id`, whereas in a Python method, it is explicitly available as `self.id`,
+     making it easy to include additional validation checks. -->
+
 </odoo>

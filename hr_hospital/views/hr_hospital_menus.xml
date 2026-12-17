@@ -39,7 +39,14 @@
               parent="menu_hr_hospital_root"
               action="action_hr_hospital_disease"
               sequence="60"/>
+   <menuitem id="menu_hr_hospital_visit_pivot" name="Аналіз візитів"
+          parent="menu_hr_hospital_root"
+          action="action_hr_hospital_visit_pivot" sequence="65"/>
     <menuitem id="menu_visit_report_wizard" name="Звіт по візитах"
           parent="menu_hr_hospital_root"
-          action="action_visit_report_wizard" sequence="70"/>
+              action="action_visit_report_wizard" sequence="70"/>
+    <menuitem id="menu_disease_report_wizard" name="Звіт по хворобах"
+              parent="menu_hr_hospital_root"
+              action="action_disease_report_wizard" sequence="75"/>
+
 </odoo>

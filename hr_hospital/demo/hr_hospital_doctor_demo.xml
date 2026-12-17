@@ -11,4 +11,12 @@
         <field name="name">Боднар Іванна</field>
         <field name="mentor_id" ref="doctor_petriv"/>
     </record>
+    <record id="doctor_dobryi" model="hr.hospital.doctor">
+        <field name="name">Добрянський Валерій</field>
+        <field name="mentor_id" ref="doctor_petriv"/>
+    </record>
+    <record id="doctor_gulyak" model="hr.hospital.doctor">
+        <field name="name">Гуляк Данило</field>
+        <field name="mentor_id" ref="doctor_petriv"/>
+    </record>
 </odoo>
