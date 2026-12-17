@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="visit_demo_4" model="hr.hospital.visit">
+        <field name="name">Візит 4</field>
+        <field name="doctor_id" ref="doctor_bodnar"/>
+        <field name="patient_id" ref="patient_sivash"/>
+        <field name="disease_id" ref="disease_flu"/>
+        <field name="state">done</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=1, day=15, hour=9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="visit_demo_5" model="hr.hospital.visit">
+        <field name="name">Візит 5</field>
+        <field name="doctor_id" ref="doctor_bodnar"/>
+        <field name="patient_id" ref="patient_sivash"/>
+        <field name="disease_id" ref="disease_flu"/>
+        <field name="state">done</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=3, day=10, hour=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="visit_demo_6" model="hr.hospital.visit">
+        <field name="name">Візит 6</field>
+        <field name="doctor_id" ref="doctor_bodnar"/>
+        <field name="patient_id" ref="patient_kuhar"/>
+        <field name="disease_id" ref="disease_covid"/>
+        <field name="state">cancelled</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=5, day=20, hour=11)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="visit_demo_7" model="hr.hospital.visit">
+        <field name="name">Візит 7</field>
+        <field name="doctor_id" ref="doctor_Stashko"/>
+        <field name="patient_id" ref="patient_lush"/>
+        <field name="disease_id" ref="disease_covid"/>
+        <field name="state">done</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=8, day=5, hour=14)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="visit_demo_8" model="hr.hospital.visit">
+        <field name="name">Візит 8</field>
+        <field name="doctor_id" ref="doctor_Stashko"/>
+        <field name="patient_id" ref="patient_lush"/>
+        <field name="disease_id" ref="disease_covid"/>
+        <field name="state">done</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=10, day=12, hour=15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="visit_demo_9" model="hr.hospital.visit">
+        <field name="name">Візит 9</field>
+        <field name="doctor_id" ref="doctor_Stashko"/>
+        <field name="patient_id" ref="patient_lush"/>
+        <field name="disease_id" ref="disease_flu"/>
+        <field name="state">planned</field>
+        <field name="planned_datetime" eval="(DateTime.today().replace(month=12, day=28, hour=9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+</odoo>

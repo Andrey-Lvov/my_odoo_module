@@ -37,6 +37,7 @@ class VisitReportWizard(models.TransientModel):
             'res_model': 'hr.hospital.visit',
             'view_mode': 'list,form',
             'domain': domain,
+            'target': 'main',
         }
 
     @api.model

@@ -9,6 +9,7 @@
 
     'depends': [
         'base',
+        'mail'
     ],
 
     'external_dependencies': {
@@ -30,6 +31,7 @@
         # +++ wizard
         'wizard/mass_reassign_doctor_wizard_views.xml',
         'wizard/visit_report_wizard_views.xml',
+        'wizard/disease_report_wizard_views.xml',
         # ---- wizard
         'views/hr_hospital_menus.xml',
 
@@ -40,6 +42,7 @@
         'demo/hr_hospital_patient_demo.xml',
         'demo/hospital_doctor_history_demo.xml',
         'demo/hr_hospital_disease_demo.xml',
+        'demo/hr_hospital_visit_demo.xml',
     ],
 
     'installable': True,

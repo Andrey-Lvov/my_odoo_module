@@ -9,6 +9,8 @@ class HrHospitalDoctor(models.Model):
 
     name = fields.Char(required=True)
     mentor_id = fields.Many2one('hr.hospital.doctor', string='Ментор')
+    mentor_category_id = fields.Many2one(
+        related='mentor_id.category_id', string='Категорія ментора')
     category_id = fields.Many2one(comodel_name='hospital.doctor.category', string='Категорія',)
     user_id = fields.Many2one(
         comodel_name='res.users',
@@ -19,6 +21,9 @@ class HrHospitalDoctor(models.Model):
         compute='_compute_is_intern',
         store=True,
     )
+
+    intern_ids = fields.One2many(
+        'hr.hospital.doctor', 'mentor_id', string='Інтерни')
 
     @api.depends('category_id')
     def _compute_is_intern(self):
@@ -51,3 +56,14 @@ class HrHospitalDoctor(models.Model):
         """
         for rec in self:
             rec.is_intern = bool(rec.mentor_id)
+
+    def action_quick_visit(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Запис до лікаря: %s' % self.name,
+            'res_model': 'hr.hospital.visit',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_doctor_id': self.id},
+        }
