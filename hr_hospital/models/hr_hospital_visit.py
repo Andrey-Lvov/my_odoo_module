@@ -85,10 +85,9 @@ class HrHospitalVisit(models.Model):
                 'Не можна видаляти візит, що вже відбувся!')
 
     @api.model
-    def _cancel_overdue_visits(self, visits=None):
-        domain = [
+    def _cancel_overdue_visits(self):
+        overdue = self.search([
             ('state', '=', 'planned'),
             ('planned_datetime', '<', fields.Datetime.now()),
-        ]
-        overdue = visits.filtered_domain(domain) if visits else self.search(domain)
+        ])
         overdue.write({'state': 'cancelled'})
