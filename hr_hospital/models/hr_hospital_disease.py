@@ -53,5 +53,5 @@ class HrHospitalDisease(models.Model):
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
         if self.env.context.get('active_model') == 'hr.hospital.doctor':
-           res['doctor_ids'] = [(6, 0, self.env.context.get('active_ids', []))]
+            res['doctor_ids'] = [(6, 0, self.env.context.get('active_ids', []))]
         return res

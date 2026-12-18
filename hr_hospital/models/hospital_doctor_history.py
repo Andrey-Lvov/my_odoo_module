@@ -31,11 +31,12 @@ class HospitalDoctorHistory(models.Model):
                 and self.change_date < self.appointment_date):
             return {
                 'warning': {
-                    'title': 'Увага!',
-                    'message': 'Дата зміни лікаря не може бути '
-                               'раніше ніж дата призначення',
+                    'title': self.env._('Увага!'),
+                    'message': self.env._('Дата зміни лікаря не може бути '
+                                          'раніше ніж дата призначення'),
                 },
             }
+        return {}
 
 
     @api.depends(

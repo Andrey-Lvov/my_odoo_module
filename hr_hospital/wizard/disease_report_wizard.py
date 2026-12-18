@@ -1,6 +1,6 @@
 from datetime import date, datetime, time
 from dateutil.relativedelta import relativedelta
-from odoo import api, fields, models
+from odoo import fields, models
 from odoo.exceptions import UserError
 
 

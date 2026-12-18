@@ -85,7 +85,8 @@
         <field name="name">hr.hospital.doctor.kanban</field>
         <field name="model">hr.hospital.doctor</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="category_id">
+            <kanban default_group_by="category_id"
+                    quick_create="true" on_create="quick_create">
                 <field name="name"/>
                 <field name="category_id"/>
                 <field name="mentor_id"/>
