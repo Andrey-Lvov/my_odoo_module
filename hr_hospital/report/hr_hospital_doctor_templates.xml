@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_doctor_header">
+        <div class="header">
+            <table style="width: 100%; border-bottom: 1px solid #adb5bd;">
+                <tr>
+                    <td style="border: 0; width: 40%; vertical-align: middle; padding-bottom: 8px;">
+                        <img t-if="company.logo" alt="Логотип"
+                             t-att-src="image_data_uri(company.logo)"
+                             style="max-height: 80px; max-width: 260px;"/>
+                    </td>
+                    <td style="border: 0; width: 60%; text-align: right; font-size: 12px; padding-bottom: 8px;">
+                        <div style="font-size: 16px; font-weight: bold;"
+                             t-field="company.name"/>
+                        <div t-field="company.partner_id"
+                             t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': True}"/>
+                        <div t-if="company.phone">Тел.: <span t-field="company.phone"/></div>
+                        <div t-if="company.email">Email: <span t-field="company.email"/></div>
+                        <div t-if="company.website"><span t-field="company.website"/></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_doctor_footer">
+        <div class="footer">
+            <table style="width: 100%; border-top: 1px solid #adb5bd; font-size: 12px;">
+                <tr>
+                    <td style="border: 0; width: 45%; padding-top: 4px;">
+                        Надруковано:
+                        <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d.%m.%Y %H:%M')"/>
+                    </td>
+                    <td style="border: 0; width: 30%; padding-top: 4px; text-align: center;">
+                        <t t-if="company.city">м. <span t-field="company.city"/></t>
+                    </td>
+                    <td style="border: 0; width: 25%; padding-top: 4px; text-align: right;">
+                        <t t-if="report_type == 'pdf'">
+                            Сторінка <span class="page"/> з <span class="topage"/>
+                        </t>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_doctor_document">
+        <div class="article" t-att-data-oe-model="doc._name"
+             t-att-data-oe-id="doc.id" t-att-data-oe-lang="doc.env.context.get('lang')">
+            <h2 class="text-center" t-field="doc.name"/>
+            <p class="text-center" style="font-size: 16px;">
+                Спеціальність:
+                <span t-if="doc.category_id" t-field="doc.category_id"/>
+                <span t-else="">не вказано</span>
+            </p>
+
+            <h4 class="mt-4">Історія візитів</h4>
+            <t t-set="visits" t-value="doc._get_report_visits()"/>
+            <!-- Кольори статусів: жовтий, зелений, червоний -->
+            <t t-set="state_styles" t-value="{
+                'planned': 'background-color: #ffc107; color: #212529;',
+                'done': 'background-color: #198754; color: #ffffff;',
+                'cancelled': 'background-color: #dc3545; color: #ffffff;',
+            }"/>
+            <table t-if="visits" class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Дата та час</th>
+                        <th style="width: 30%;">Пацієнт</th>
+                        <th style="width: 32%;">Хвороба</th>
+                        <th style="width: 18%;">Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="visits" t-as="visit">
+                        <td>
+                            <span t-if="visit.visit_datetime" t-field="visit.visit_datetime"
+                                  t-options="{'format': 'dd.MM.yyyy HH:mm'}"/>
+                            <span t-else="" t-field="visit.planned_datetime"
+                                  t-options="{'format': 'dd.MM.yyyy HH:mm'}"/>
+                        </td>
+                        <td><span t-field="visit.patient_id"/></td>
+                        <td><span t-field="visit.disease_id"/></td>
+                        <td t-attf-style="text-align: center; {{ state_styles.get(visit.state, '') }}">
+                            <span t-field="visit.state"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-else="" class="text-muted">Візитів немає.</p>
+
+            <h4 class="mt-4">Пацієнти лікаря</h4>
+            <table t-if="doc.patient_ids" class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">ПІБ</th>
+                        <th style="width: 15%;">Стать</th>
+                        <th style="width: 20%;">Дата народження</th>
+                        <th style="width: 25%;">Телефон</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="doc.patient_ids.sorted('name')" t-as="patient">
+                        <td><span t-field="patient.name"/></td>
+                        <td><span t-field="patient.gender"/></td>
+                        <td>
+                            <span t-field="patient.birth_date"
+                                  t-options="{'format': 'dd.MM.yyyy'}"/>
+                        </td>
+                        <td><span t-field="patient.phone"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-else="" class="text-muted">Пацієнтів немає.</p>
+        </div>
+    </template>
+
+    <template id="report_doctor">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="res_company"/>
+            <!-- Page separation: for each doctor in the loop, a separate `div.article` block is created,
+            complete with its own header and footer. Odoo passes each of these blocks to `wkhtmltopdf` as a
+            distinct document, ensuring that the section for each doctor always begins on a new page.
+            We also considered using the CSS rule `page-break-after: always` within a single,
+            shared `article` element; however, we rejected this approach because it would treat all the
+            doctors as a single document—resulting in shared page numbering, whereas we require separate
+            numbering for each doctor.-->
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="hr_hospital.report_doctor_header"/>
+                <t t-call="hr_hospital.report_doctor_document"/>
+                <t t-call="hr_hospital.report_doctor_footer"/>
+            </t>
+        </t>
+    </template>
+</odoo>

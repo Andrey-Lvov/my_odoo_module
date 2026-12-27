@@ -92,9 +92,19 @@
                 <field name="mentor_id"/>
                 <field name="is_intern"/>
                 <templates>
+                    <t t-name="menu">
+                        <a t-if="widget.editable" role="menuitem" type="open"
+                           class="dropdown-item">Редагувати</a>
+                        <a t-if="widget.deletable" role="menuitem" type="delete"
+                           class="dropdown-item">Видалити</a>
+                    </t>
                     <t t-name="card">
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="category_id"/>
+                        <div t-if="record.intern_ids.raw_value.length">
+                            <span class="text-muted">Інтерни:</span>
+                            <field name="intern_ids" widget="many2many_tags"/>
+                        </div>
                         <div t-if="record.is_intern.raw_value" class="text-muted">
                             Ментор:
                             <field name="mentor_id"/>

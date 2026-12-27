@@ -2,11 +2,23 @@
 <odoo>
     <record id="patient_kuhar" model="hr.hospital.patient">
         <field name="name">Кухар Олена</field>
+        <field name="gender">female</field>
+        <field name="birth_date">1986-04-12</field>
+        <field name="phone">+380 67 111 22 33</field>
+        <field name="personal_doctor_id" ref="doctor_bodnar"/>
     </record>
     <record id="patient_sivash" model="hr.hospital.patient">
         <field name="name">Сиваш Дмитро</field>
+        <field name="gender">male</field>
+        <field name="birth_date">1975-11-03</field>
+        <field name="phone">+380 68 333 44 55</field>
+        <field name="personal_doctor_id" ref="doctor_bodnar"/>
     </record>
     <record id="patient_lush" model="hr.hospital.patient">
         <field name="name">Люш Ігор</field>
+        <field name="gender">male</field>
+        <field name="birth_date">1992-07-25</field>
+        <field name="phone">+380 50 777 88 99</field>
+        <field name="personal_doctor_id" ref="doctor_petriv"/>
     </record>
 </odoo>

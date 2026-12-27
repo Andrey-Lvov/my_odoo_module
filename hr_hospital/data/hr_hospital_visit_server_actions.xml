@@ -6,7 +6,7 @@
         <field name="binding_model_id" ref="model_hr_hospital_visit"/>
         <field name="binding_view_types">list</field>
         <field name="state">code</field>
-        <field name="code">model._cancel_overdue_visits(records)</field>
+        <field name="code">model._cancel_overdue_visits()</field>
     </record>
 
     <record id="ir_cron_cancel_overdue_visits" model="ir.cron">

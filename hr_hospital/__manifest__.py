@@ -29,6 +29,9 @@
         'views/hr_hospital_actions.xml',
         'views/hospital_doctor_category_views.xml',
         'views/hospital_doctor_history_views.xml',
+        # reports
+        'report/hr_hospital_doctor_report.xml',
+        'report/hr_hospital_doctor_templates.xml',
         # +++ wizard
         'wizard/mass_reassign_doctor_wizard_views.xml',
         'wizard/visit_report_wizard_views.xml',

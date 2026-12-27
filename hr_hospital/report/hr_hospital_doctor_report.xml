@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_doctor_report" model="report.paperformat">
+        <field name="name">Звіт лікаря (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">45</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_hr_hospital_doctor" model="ir.actions.report">
+        <field name="name">Звіт лікаря</field>
+        <field name="model">hr.hospital.doctor</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_hospital.report_doctor</field>
+        <field name="report_file">hr_hospital.report_doctor</field>
+        <field name="print_report_name">'Звіт лікаря - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_doctor_report"/>
+        <field name="binding_model_id" ref="model_hr_hospital_doctor"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
