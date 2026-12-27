@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -24,6 +26,17 @@ class HrHospitalDoctor(models.Model):
 
     intern_ids = fields.One2many(
         'hr.hospital.doctor', 'mentor_id', string='Інтерни')
+
+    visit_ids = fields.One2many(
+        comodel_name='hr.hospital.visit',
+        inverse_name='doctor_id',
+        string='Візити',
+    )
+    patient_ids = fields.One2many(
+        comodel_name='hr.hospital.patient',
+        inverse_name='personal_doctor_id',
+        string='Пацієнти',
+    )
 
     @api.depends('category_id')
     def _compute_is_intern(self):
@@ -56,6 +69,20 @@ class HrHospitalDoctor(models.Model):
         """
         for rec in self:
             rec.is_intern = bool(rec.mentor_id)
+
+    def _get_report_visits(self):
+        """Візити лікаря для друкованого звіту, найновіші зверху.
+
+        Беремо фактичну дату візиту, а якщо її ще немає, то заплановану.
+        Візити без жодної дати йдуть у кінці.
+        """
+        self.ensure_one()
+        return self.visit_ids.sorted(
+            key=lambda v: (v.visit_datetime or v.planned_datetime
+                           or datetime.min),
+            reverse=True,
+        )
+
 
     def action_quick_visit(self):
         self.ensure_one()
